@@ -1,31 +1,101 @@
-<div class="content">
-    <div class="row text-center">
-        <div class="col">
-            <div class="terco" (click)="tercoMariano()">
-                <img ngSrc="assets/tercos/terco-mariano.png" alt="Terço Mariano" width="200" height="200" priority>
-                <h2>Terço Mariano</h2>
-            </div>
-        </div>
-        <div class="col">
-            <div class="terco" (click)="navegar('/terco-da-misericordia')">
-                <img ngSrc="assets/tercos/terco-da-misericordia.png" alt="Terço da Misericórdia" width="200"
-                    height="200" priority>
-                <h2>Terço da Misericórdia</h2>
-            </div>
-        </div>
-        <div class="col">
-            <div class="terco" (click)="navegar('/terco-do-amor')">
-                <img ngSrc="assets/tercos/terco-do-amor.png" alt="Terço do Amor" width="200" height="200" priority>
-                <h2>Terço do Amor</h2>
-            </div>
-        </div>
+<ng-template #ornamento>
+    <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 24 22" focusable="false">
+            <path d="M10 1h4l-1 9 9-1v4l-9-1 1 9h-4l1-9-9 1v-4l9 1z" />
+        </svg>
     </div>
+</ng-template>
 
-    <div class="container mt-5">
-        <h1 class="text-center mb-4">A Importância de Rezar o Terço Diáriamente</h1>
-        <div class="row">
-            <div class="col-md-6">
-                <p>
+<div class="home">
+    <!-- Abertura -->
+    <section class="hero" aria-labelledby="hero-titulo">
+        <div class="hero__luz" aria-hidden="true"></div>
+        <div class="hero__moldura" aria-hidden="true"></div>
+
+        <div class="hero__conteudo">
+            <p class="eyebrow hero__eyebrow">Ave Maria, gratia plena</p>
+            <h1 id="hero-titulo" class="hero__titulo">
+                <span class="hero__palavra"><span>Santo</span></span>
+                <span class="hero__palavra"><span>Terço</span></span>
+            </h1>
+            <span class="hero__fio" aria-hidden="true"></span>
+            <p class="hero__texto">
+                Reze o terço todos os dias, contemplando com Nossa Senhora os mistérios da vida de Cristo.
+            </p>
+            <div class="hero__acoes">
+                <a class="btn-primario" [routerLink]="['/terco-mariano', hoje.id]">Rezar o terço de hoje</a>
+                <button type="button" class="btn-contorno" (click)="escolherMisterios()">Escolher os mistérios</button>
+            </div>
+            <p class="hero__hoje">Hoje: {{ hoje.nome }}</p>
+        </div>
+
+        <app-rosario-arte class="hero__arte"></app-rosario-arte>
+    </section>
+
+    <!-- Devoções -->
+    <section class="devocoes" aria-labelledby="devocoes-titulo">
+        <div class="cabecalho" appReveal>
+            <ng-container *ngTemplateOutlet="ornamento"></ng-container>
+            <p class="eyebrow">Ora pro nobis</p>
+            <h2 id="devocoes-titulo" class="section-title">O que você quer rezar?</h2>
+        </div>
+
+        <div class="devocoes__grade">
+            @for (devocao of devocoes; track devocao.titulo; let i = $index) {
+            @if (devocao.rota) {
+            <a class="cartao" [routerLink]="devocao.rota" [appReveal]="i * 90">
+                <span class="cartao__numeral" aria-hidden="true">{{ devocao.numeral }}</span>
+                <h3 class="cartao__titulo">{{ devocao.titulo }}</h3>
+                <p class="cartao__texto">{{ devocao.descricao }}</p>
+                <span class="cartao__ir" aria-hidden="true">Rezar <span class="arrow"></span></span>
+            </a>
+            } @else {
+            <button type="button" class="cartao" (click)="escolherMisterios()" [appReveal]="i * 90">
+                <span class="cartao__numeral" aria-hidden="true">{{ devocao.numeral }}</span>
+                <h3 class="cartao__titulo">{{ devocao.titulo }}</h3>
+                <p class="cartao__texto">{{ devocao.descricao }}</p>
+                <span class="cartao__ir" aria-hidden="true">Escolher os mistérios <span class="arrow"></span></span>
+            </button>
+            }
+            }
+        </div>
+    </section>
+
+    <!-- Mistérios da semana -->
+    <section class="semana" aria-labelledby="semana-titulo" appReveal>
+        <div class="cabecalho">
+            <ng-container *ngTemplateOutlet="ornamento"></ng-container>
+            <p class="eyebrow">Terço Mariano</p>
+            <h2 id="semana-titulo" class="section-title">Os mistérios de cada dia</h2>
+        </div>
+
+        <div class="semana__grade">
+            @for (grupo of grupos; track grupo.id) {
+            <a class="misterio" [class.misterio--hoje]="grupo === hoje" [routerLink]="['/terco-mariano', grupo.id]">
+                @if (grupo === hoje) {
+                <span class="misterio__hoje">Hoje</span>
+                }
+                <span class="misterio__dias">{{ grupo.dias }}</span>
+                <span class="misterio__nome">{{ grupo.nome }}</span>
+                <span class="misterio__resumo">{{ grupo.resumo }}</span>
+            </a>
+            }
+        </div>
+    </section>
+
+    <!-- Texto -->
+    <section class="importancia" aria-labelledby="importancia-titulo" appReveal>
+        <div class="importancia__moldura" aria-hidden="true"></div>
+
+        <div class="cabecalho">
+            <ng-container *ngTemplateOutlet="ornamento"></ng-container>
+            <p class="eyebrow">Per Mariam ad Iesum</p>
+            <h2 id="importancia-titulo" class="section-title">A importância de rezar o terço diariamente</h2>
+        </div>
+
+        <div class="importancia__colunas">
+            <div>
+                <p class="importancia__primeiro">
                     Rezar o terço diariamente é um ato de fé e uma poderosa forma de fortalecer nossa vida espiritual.
                     Esta prática nos ajuda a meditar sobre os principais mistérios da vida de Jesus Cristo, desde a sua
                     encarnação até a sua ressurreição, oferecendo-nos uma oportunidade de refletir sobre os ensinamentos
@@ -40,7 +110,7 @@
                     em conformidade com a vontade de Deus.
                 </p>
             </div>
-            <div class="col-md-6">
+            <div>
                 <p>
                     Cada Ave-Maria rezada é uma expressão de confiança e amor a Deus, e o terço nos ensina a
                     perseverança na oração. Além disso, é uma poderosa arma espiritual contra as forças do mal, sendo um
@@ -57,5 +127,5 @@
                 </p>
             </div>
         </div>
-    </div>
+    </section>
 </div>
