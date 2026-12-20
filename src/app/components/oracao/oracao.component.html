@@ -1,0 +1,21 @@
+<div class="oracao" [class.oracao--aberta]="aberta" [class.oracao--opcional]="opcional">
+    <button type="button" class="oracao__topo" (click)="alternar()" [attr.aria-expanded]="aberta">
+        <span class="oracao__titulo">{{ titulo }}</span>
+        @if (vezes > 0) {
+        <span class="oracao__vezes">{{ vezes }}×</span>
+        }
+        @if (opcional) {
+        <span class="oracao__opcional">Opcional</span>
+        }
+        <span class="oracao__seta" aria-hidden="true"></span>
+    </button>
+
+    <div class="oracao__painel" [attr.inert]="aberta ? null : ''">
+        <div class="oracao__texto">
+            @for (verso of versos; track $index) {
+            <p class="verso" [class.verso--vazio]="!verso">{{ verso }}</p>
+            }
+            <ng-content></ng-content>
+        </div>
+    </div>
+</div>
