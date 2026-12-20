@@ -1,0 +1,30 @@
+// Paleta e medidas compartilhadas. As classes prontas (botões, cabeçalho, ornamento etc.)
+// ficam em src/styles.scss; aqui só o que os componentes precisam para os próprios estilos.
+
+$roxo: #6b447a;
+$roxo-escuro: #3a1e46;
+$texto: #6b447a;
+$texto-forte: #3a1e46;
+$texto-suave: #9079a0;
+$rubrica: #b3423a;
+$superficie: #f6f6f6;
+$superficie-clara: #fbf9fc;
+$fundo: #fff;
+$fio: rgba(107, 68, 122, 0.22);
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+@mixin focus-ring {
+    &:focus-visible {
+        outline: 2px solid $roxo-escuro;
+        outline-offset: 3px;
+    }
+}
+
+// Texto pequeno em versalete
+@mixin eyebrow {
+    font-family: 'Caudex Regular', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: $roxo;
+}
