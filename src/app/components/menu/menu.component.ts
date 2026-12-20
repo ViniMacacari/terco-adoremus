@@ -1,44 +1,46 @@
-import { Component, HostListener, ElementRef } from '@angular/core'
-import { Router } from '@angular/router'
+import { Component, ElementRef, HostListener } from '@angular/core'
+import { RouterLink, RouterLinkActive } from '@angular/router'
 
 @Component({
   selector: 'app-menu',
   standalone: true,
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.scss'
 })
 export class MenuComponent {
   aberto = false
+  rolado = false
 
-  constructor(private router: Router, private el: ElementRef) { }
+  links = [
+    { texto: 'Início', rota: '/', exato: true },
+    { texto: 'Rosário', rota: '/rosario', exato: false },
+    { texto: 'Sobre', rota: '/sobre', exato: false }
+  ]
 
-  navegar(pagina: string): void {
-    this.fechar()
-    this.router.navigate([pagina])
-  }
+  constructor(private el: ElementRef) { }
 
   alternar(): void {
-    const navbar = this.el.nativeElement.querySelector('#navbarResponsive')
-    if (navbar.classList.contains('show')) {
-      (window as any).bootstrap.Collapse.getInstance(navbar)?.hide() || new (window as any).bootstrap.Collapse(navbar).hide()
-    } else {
-      new (window as any).bootstrap.Collapse(navbar).show()
-    }
+    this.aberto = !this.aberto
   }
 
   fechar(): void {
-    const navbar = this.el.nativeElement.querySelector('#navbarResponsive')
-    if (navbar.classList.contains('show')) {
-      (window as any).bootstrap.Collapse.getInstance(navbar)?.hide()
-    }
+    this.aberto = false
+  }
+
+  @HostListener('window:scroll')
+  aoRolar(): void {
+    this.rolado = window.scrollY > 12
+  }
+
+  @HostListener('document:keydown.escape')
+  aoApertarEsc(): void {
+    this.fechar()
   }
 
   @HostListener('document:click', ['$event'])
-  clickFora(event: Event) {
-    const target = event.target as HTMLElement
-    const clicouDentro = target.closest('.navbar')
-    if (!clicouDentro) {
+  clickFora(event: Event): void {
+    if (this.aberto && !this.el.nativeElement.contains(event.target as Node)) {
       this.fechar()
     }
   }
