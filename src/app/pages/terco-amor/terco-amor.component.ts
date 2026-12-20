@@ -1,55 +1,51 @@
-import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core'
-import { ActivatedRoute, Router } from '@angular/router'
-import { CommonModule } from '@angular/common'
-import { ModalLoadingComponent } from '../../components/modal-loading/modal-loading.component'
-import { RequisicaoService } from '../../services/requisicao/requisicao.service'
+import { Component, OnInit } from '@angular/core'
+import { RouterLink } from '@angular/router'
+import { TercoService } from '../../services/terco/terco.service'
+import { Oracao } from '../../models/terco'
+import { TelaOracao } from '../../utils/tela-oracao'
+import { OracaoComponent } from '../../components/oracao/oracao.component'
+import { ContasComponent } from '../../components/contas/contas.component'
+import { Passo, PassosComponent } from '../../components/passos/passos.component'
+import { SINAL_DA_CRUZ } from '../../data/oracoes-fixas'
 
 @Component({
   selector: 'app-terco-amor',
   standalone: true,
-  imports: [CommonModule, ModalLoadingComponent],
+  imports: [RouterLink, OracaoComponent, ContasComponent, PassosComponent],
   templateUrl: './terco-amor.component.html',
   styleUrl: './terco-amor.component.scss'
 })
-export class TercoAmorComponent implements AfterViewInit {
-  constructor(
-    private router: Router,
-    private route: ActivatedRoute,
-    private cdr: ChangeDetectorRef,
-    private requisicao: RequisicaoService
-  ) { }
+export class TercoAmorComponent extends TelaOracao implements OnInit {
+  readonly sinalDaCruz = SINAL_DA_CRUZ.pt
 
-  paiNosso: string = ''
-  aveMaria: string = ''
-  credo: string = ''
-  gloria: string = ''
-  doceCoracao: string = ''
-  jaculatoria: string = ''
-  sagradoCoracao: string = ''
+  // As cinco dezenas
+  readonly dezenas = [1, 2, 3, 4, 5]
 
-  ngAfterViewInit(): void {
-    this.carregarOracoes()
+  readonly passos: Passo[] = [
+    { id: 'inicio', rotulo: 'Início' },
+    ...this.dezenas.map(numero => ({ id: 'misterio-' + numero, rotulo: numero + 'º' })),
+    { id: 'fim', rotulo: 'Fim' }
+  ]
+
+  private oracoes: Oracao[] = []
+
+  constructor(private terco: TercoService) {
+    super()
   }
 
-  carregarOracoes(): void {
-    ModalLoadingComponent.show()
+  async ngOnInit(): Promise<void> {
+    try {
+      this.oracoes = await this.terco.carregarOracoes('terco-amor')
+      this.falhou = this.oracoes.length === 0
+    } catch (erro) {
+      console.error(erro)
+      this.falhou = true
+    }
 
-    this.requisicao.get('oracoes/terco-amor')
-      .subscribe((res: any) => {
-        const oracoes = res.dados?.oracoes || []
+    this.carregando = false
+  }
 
-        this.paiNosso = oracoes.find((o: any) => o.nome === 'Pai-Nosso')?.oracao || ''
-        this.aveMaria = oracoes.find((o: any) => o.nome === 'Ave-Maria')?.oracao || ''
-        this.credo = oracoes.find((o: any) => o.nome === 'Creio')?.oracao || ''
-        this.gloria = oracoes.find((o: any) => o.nome === 'Glória')?.oracao || ''
-        this.doceCoracao = oracoes.find((o: any) => o.nome === 'Doce Coração de Jesus, Doce Coração de Maria')?.oracao || ''
-        this.jaculatoria = oracoes.find((o: any) => o.nome === 'Jaculatória pela Salvação das Almas')?.oracao || ''
-        this.sagradoCoracao = oracoes.find((o: any) => o.nome === 'Sagrado Coração de Jesus')?.oracao || ''
-
-        ModalLoadingComponent.hide()
-      }, (error: any) => {
-        ModalLoadingComponent.hide()
-        this.router.navigate(['/'])
-      })
+  oracao(nome: string): string {
+    return this.terco.texto(this.oracoes, nome)
   }
 }
