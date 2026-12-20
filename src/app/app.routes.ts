@@ -1,13 +1,10 @@
 import { Routes } from '@angular/router'
 
 import { HomeComponent } from './pages/home/home.component'
-
+import { RosarioComponent } from './pages/rosario/rosario.component'
 import { TercoMarianoComponent } from './pages/terco-mariano/terco-mariano.component'
 import { TercoMisericordiaComponent } from './pages/terco-misericordia/terco-misericordia.component'
 import { TercoAmorComponent } from './pages/terco-amor/terco-amor.component'
-
-import { RosarioComponent } from './pages/rosario/rosario.component'
-
 import { SobreComponent } from './pages/sobre/sobre.component'
 import { NotFoundComponent } from './pages/not-found/not-found.component'
 
