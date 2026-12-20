@@ -1,24 +1,16 @@
 import { Component } from '@angular/core'
 import { LottieComponent } from 'ngx-lottie'
-import { Router } from '@angular/router'
+import { RouterLink } from '@angular/router'
 
 @Component({
   selector: 'app-not-found',
   standalone: true,
-  imports: [LottieComponent],
+  imports: [LottieComponent, RouterLink],
   templateUrl: './not-found.component.html',
   styleUrls: ['./not-found.component.scss']
 })
 export class NotFoundComponent {
   options = {
-    path: '../../../assets/animations/maria.json' // caminho para seu arquivo JSON
-  }
-
-  constructor(
-    private router: Router
-  ) { }
-
-  redirecionar(url: string): void {
-    this.router.navigate([url])
+    path: 'assets/animations/maria.json'
   }
 }
