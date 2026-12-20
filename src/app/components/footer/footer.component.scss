@@ -1,23 +1,203 @@
+@use '../../styles/theme' as *;
+
 .footer {
-    background-color: #f6f6f6;
-    padding: 20px;
+    position: relative;
+    padding: 0 60px 28px;
 
-    h1 {
-        padding: 0 !important;
-        margin: 0 !important;
-        font-size: 25px;
-    }
+    background: $superficie;
 
-    hr {
-        color: #6b447a;
+    @media (max-width: 600px) {
+        padding: 0 20px 24px;
     }
 }
 
-.footer-link {
-    font-family: "Outfit", sans-serif !important;
-    font-weight: normal !important;
-    font-style: normal !important;
+// Fio dourado com a cruz no centro
+.footer__ornamento {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 
-    text-decoration: none;
+    transform: translateY(-50%);
+
+    &::before,
+    &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+    }
+
+    &::before {
+        background: linear-gradient(90deg, transparent, $roxo);
+    }
+
+    &::after {
+        background: linear-gradient(90deg, $roxo, transparent);
+    }
+
+    svg {
+        width: 18px;
+        height: 18px;
+        fill: $roxo;
+    }
+}
+
+.footer__conteudo {
+    display: grid;
+    grid-template-columns: minmax(240px, 1.1fr) 2fr;
+    gap: 48px 64px;
+
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 44px 0 52px;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+a {
     cursor: pointer;
+    text-decoration: none;
+}
+
+p {
+    margin: 0;
+}
+
+.footer__nome {
+    display: inline-block;
+
+    font-family: 'Caudex Bold', serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+
+    color: $texto-forte;
+    transition: color 0.35s ease;
+
+    &:hover {
+        color: $roxo-escuro;
+    }
+}
+
+.footer__lema {
+    max-width: 300px;
+    margin: 14px 0 22px;
+
+    font-size: 1rem;
+    line-height: 1.7;
+    color: $texto;
+
+    @media (max-width: 900px) {
+        margin-inline: auto;
+    }
+}
+
+.footer__latim {
+    margin: 0;
+
+    font-family: 'Caudex Italic', 'Caudex Regular', serif;
+    font-size: 1.1rem;
+    color: $roxo;
+}
+
+.footer__colunas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 32px;
+
+    @media (max-width: 560px) {
+        grid-template-columns: 1fr;
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        margin-bottom: 11px;
+    }
+}
+
+.footer__titulo {
+    margin: 0 0 20px;
+
+    font-family: 'Caudex Regular', serif;
+    font-size: 0.76rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+
+    color: $roxo;
+}
+
+.footer__link {
+    position: relative;
+    display: inline-block;
+    padding: 0 0 2px;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    font-family: 'Caudex Regular', serif;
+    font-size: 0.98rem;
+
+    color: $texto;
+    transition: color 0.3s ease, transform 0.4s $ease-out;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+
+        background: $roxo;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.45s $ease-out;
+    }
+
+    &:hover {
+        color: $roxo-escuro;
+
+        &::after {
+            transform: scaleX(1);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $roxo-escuro;
+        outline-offset: 4px;
+    }
+}
+
+.footer__base {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: 24px;
+
+    border-top: 1px solid rgba(107, 68, 122, 0.12);
+    text-align: center;
+
+    p {
+        margin: 0;
+
+        font-size: 0.82rem;
+        letter-spacing: 0.06em;
+        color: $texto-suave;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
 }
