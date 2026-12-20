@@ -1,16 +1,27 @@
-<div class="d-flex align-items-center justify-content-center w-100 flex-column">
-    <h4 class="mt-3 p-3 text-center">Erro 404: Página não encontrada!</h4>
-
-    <div style="width: 300px; height: 300px; overflow: hidden;">
-        <ng-lottie [options]="options" style="width: 100%; height: 100%;"></ng-lottie>
+<div class="perdido">
+    <div class="perdido__codigo" aria-hidden="true">
+        <span class="perdido__digito">4</span>
+        <div class="perdido__figura">
+            <ng-lottie [options]="options" style="width: 100%; height: 100%;"></ng-lottie>
+        </div>
+        <span class="perdido__digito">4</span>
     </div>
 
-    <div class="d-flex align-items-center justify-content-center w-100 flex-wrap flex-column">
-        <h6 class="mt-2 p-3 text-center">Mas não se preocupe! Temos algumas ótimas ideias.</h6>
-        <p class="p-3 text-center">Que tal rezarmos um rosário para meditarmos os mistérios da nossa fé? Vem com a gente!</p>
+    <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 24 22" focusable="false">
+            <path d="M10 1h4l-1 9 9-1v4l-9-1 1 9h-4l1-9-9 1v-4l9 1z" />
+        </svg>
+    </div>
 
-        <button class="my-1 mb-3" (click)="redirecionar('/rosario')">
-            <span>Rosário</span>
-        </button>
+    <p class="eyebrow">Erro 404</p>
+    <h1 class="perdido__titulo">Página não encontrada</h1>
+    <p class="perdido__texto">Mas não se preocupe! Temos algumas ótimas ideias.</p>
+    <p class="perdido__convite">
+        Que tal rezarmos um rosário para meditarmos os mistérios da nossa fé? Vem com a gente!
+    </p>
+
+    <div class="perdido__acoes">
+        <a class="btn-primario" routerLink="/rosario">Rezar o Rosário</a>
+        <a class="btn-contorno" routerLink="/">Voltar ao início</a>
     </div>
 </div>
