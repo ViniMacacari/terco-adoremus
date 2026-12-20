@@ -1,0 +1,31 @@
+<div class="seletor" [class.seletor--aberto]="misterios.seletorAberto()" [attr.aria-hidden]="!misterios.seletorAberto()"
+    [attr.inert]="misterios.seletorAberto() ? null : ''">
+    <div class="seletor__fundo" (click)="fechar()"></div>
+
+    <div class="seletor__janela" role="dialog" aria-modal="true" aria-labelledby="seletor-titulo">
+        <button type="button" class="seletor__fechar" (click)="fechar()" aria-label="Fechar">
+            <span></span><span></span>
+        </button>
+
+        <p class="eyebrow">Terço Mariano</p>
+        <h2 id="seletor-titulo" class="seletor__titulo">Quais mistérios rezar?</h2>
+
+        <ul class="seletor__lista">
+            @for (grupo of grupos; track grupo.id) {
+            <li>
+                <a class="opcao" [class.opcao--hoje]="grupo === hoje" [routerLink]="['/terco-mariano', grupo.id]"
+                    (click)="fechar()">
+                    <span class="opcao__textos">
+                        <span class="opcao__nome">{{ grupo.nome }}</span>
+                        <span class="opcao__dias">{{ grupo.dias }}</span>
+                    </span>
+                    @if (grupo === hoje) {
+                    <span class="opcao__hoje">Hoje</span>
+                    }
+                    <span class="arrow" aria-hidden="true"></span>
+                </a>
+            </li>
+            }
+        </ul>
+    </div>
+</div>
