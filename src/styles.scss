@@ -1,14 +1,55 @@
-* {
-    padding: 0;
-    margin: 0;
+@use 'app/styles/theme' as *;
+
+// ---------- Fontes ----------
+
+@font-face {
+    font-family: 'Caudex Regular';
+    src: url('/assets/fonts/caudex-regular.ttf');
+    font-display: swap;
 }
 
-body,
-html {
+@font-face {
+    font-family: 'Caudex Bold';
+    src: url('/assets/fonts/caudex-bold.ttf');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Caudex Italic';
+    src: url('/assets/fonts/caudex-italic.ttf');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cloister';
+    src: url('/assets/fonts/cloister.ttf');
+    font-display: swap;
+}
+
+// ---------- Base ----------
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
     margin: 0;
     padding: 0;
-    height: 100%;
-    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Caudex Regular', serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: $texto;
+
+    background-color: $fundo;
+
+    -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -16,128 +57,47 @@ h2,
 h3,
 h4,
 h5,
-h6,
-a {
+h6 {
     margin: 0;
-
-    font-family: "DM Sans", sans-serif;
-    font-weight: bold;
-    font-style: normal;
-
-    color: #6b447a;
-
-    cursor: default;
+    font-family: 'Caudex Bold', serif;
+    font-weight: normal;
+    color: $texto-forte;
 }
 
 p {
-    cursor: default;
+    margin: 0;
 }
 
-p,
-li,
-ul,
-button {
-    font-family: "Outfit", sans-serif;
-    font-weight: normal;
-    font-style: normal;
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-    color: #6b447a;
+button,
+input {
+    font-family: 'Caudex Regular', serif;
+    color: inherit;
 }
 
 button {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    border-radius: 15px;
-    background: #6b447a;
-    box-shadow: 0px 6px 24px 0px rgba(0, 0, 0, 0.2);
-
-    overflow: hidden;
     cursor: pointer;
-    border: none;
-
-    font-size: 14px;
-    width: 250px;
-    height: 50px;
-
-    &:after {
-        content: " ";
-        width: 0%;
-        height: 100%;
-        background: #3a1e46;
-        position: absolute;
-        transition: all 0.2s ease-in-out;
-        right: 0;
-    }
-
-    &:hover {
-        &::after {
-            right: auto;
-            left: 0;
-            width: 100%;
-        }
-    }
-
-    span {
-        text-align: center;
-        text-decoration: none;
-        width: 100%;
-        padding: 18px 25px;
-        color: #fff;
-        font-size: 1.125em;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        z-index: 20;
-        transition: all 0.2s ease-in-out;
-
-        &:hover {
-            color: #fff;
-            animation: scaleUp 0.2s ease-in-out;
-        }
-    }
 }
 
-.btn-close {
-    outline: none;
-    box-shadow: none;
-    filter: invert(33%) sepia(34%) saturate(359%) hue-rotate(258deg) brightness(84%) contrast(89%);
-    transition: all 0.1s ease-in-out;
-
-    &:focus {
-        outline: none;
-        box-shadow: none;
-    }
-
-    &:hover {
-        transform: scale(1.1);
-    }
-
-    &:after {
-        height: 0%;
-        background: #3a1e46;
-        transition: all 0.2s ease-in-out;
-    }
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-@keyframes scaleUp {
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(0.95);
-    }
-
-    100% {
-        transform: scale(1);
-    }
+::selection {
+    color: #fff;
+    background: $roxo-escuro;
 }
 
-// Scrollbar
 ::-webkit-scrollbar {
-    width: 4px;
+    width: 5px;
+    height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -145,9 +105,380 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: #6b447a;
+    background-color: $roxo;
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background-color: #56335e;
+// ---------- Peças compartilhadas ----------
+
+// Área de conteúdo de cada tela
+.page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 0 88px;
+
+    &--narrow {
+        max-width: 860px;
+    }
+
+    @media (max-width: 768px) {
+        padding: 32px 0 64px;
+    }
+}
+
+// Divisor: fio dourado com a cruz no centro (o elemento contém o svg da cruz)
+.ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 22px;
+
+    &::before,
+    &::after {
+        content: '';
+        width: min(120px, 22vw);
+        height: 1px;
+    }
+
+    &::before {
+        background: linear-gradient(90deg, transparent, $roxo);
+    }
+
+    &::after {
+        background: linear-gradient(90deg, $roxo, transparent);
+    }
+
+    svg {
+        width: 16px;
+        height: 16px;
+        fill: $roxo;
+    }
+}
+
+.eyebrow {
+    @include eyebrow;
+    margin: 0 0 14px;
+}
+
+// Cabeçalho de tela
+.head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    margin-bottom: 36px;
+    animation: rise-in 0.8s $ease-out both;
+}
+
+.head__title {
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+    line-height: 1.15;
+}
+
+.head__lead {
+    max-width: 600px;
+    margin-top: 16px;
+
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+
+.section-title {
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    line-height: 1.2;
+    text-align: center;
+}
+
+.btn-primario,
+.btn-contorno {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 30px;
+    overflow: hidden;
+
+    font-family: 'Caudex Bold', serif;
+    font-size: 0.86rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+
+    border-radius: 2px;
+    transition: transform 0.35s $ease-out, box-shadow 0.35s $ease-out, background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $roxo-escuro;
+        outline-offset: 4px;
+    }
+}
+
+.btn-primario {
+    color: #fff;
+    background: linear-gradient(135deg, #6b447a 0%, $roxo-escuro 50%, #6b447a 100%);
+    border: 1px solid $roxo-escuro;
+    box-shadow: 0 8px 26px rgba(107, 68, 122, 0.18);
+
+    // Brilho que atravessa o botão
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -80%;
+        width: 50%;
+        height: 100%;
+
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+        transform: skewX(-20deg);
+        transition: left 0.7s $ease-out;
+    }
+
+    &:hover {
+        box-shadow: 0 12px 34px rgba(107, 68, 122, 0.32);
+
+        &::after {
+            left: 130%;
+        }
+    }
+}
+
+.btn-contorno {
+    color: $texto-forte;
+    background: #fff;
+    border: 1px solid rgba(107, 68, 122, 0.55);
+
+    &:hover {
+        color: $roxo-escuro;
+        background: rgba(107, 68, 122, 0.1);
+        border-color: $roxo-escuro;
+    }
+}
+
+// Seta desenhada em CSS
+.arrow {
+    position: relative;
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    margin-left: 6px;
+    vertical-align: middle;
+
+    background: currentColor;
+    transition: transform 0.35s $ease-out;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: -3px;
+        right: 0;
+        width: 7px;
+        height: 7px;
+
+        border-top: 1px solid currentColor;
+        border-right: 1px solid currentColor;
+        transform: rotate(45deg);
+    }
+
+    &--left {
+        margin: 0 6px 0 0;
+        transform: scaleX(-1);
+    }
+}
+
+// Link com sublinhado dourado que cresce no hover
+.link-destaque {
+    position: relative;
+    display: inline-block;
+    padding: 0 0 4px;
+
+    font-size: 1rem;
+    color: $roxo;
+    background: none;
+    border: none;
+    transition: color 0.3s ease;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+
+        background: $roxo;
+        transform: scaleX(0.35);
+        transform-origin: left;
+        transition: transform 0.45s $ease-out;
+    }
+
+    &:hover {
+        color: $roxo-escuro;
+
+        &::after {
+            transform: scaleX(1);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $roxo-escuro;
+        outline-offset: 4px;
+    }
+}
+
+// Controle segmentado (idioma, tamanho do texto)
+.segmented {
+    display: inline-flex;
+    border: 1px solid $fio;
+    border-radius: 2px;
+    background: #fff;
+
+    button {
+        min-width: 46px;
+        padding: 9px 16px;
+
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: $texto;
+
+        background: transparent;
+        border: none;
+        transition: background-color 0.3s ease, color 0.3s ease;
+
+        &:not(:last-child) {
+            border-right: 1px solid $fio;
+        }
+
+        &:hover:not(:disabled):not(.active) {
+            color: $roxo-escuro;
+            background: rgba(107, 68, 122, 0.08);
+        }
+
+        &.active {
+            color: #fff;
+            background: linear-gradient(135deg, #6b447a, $roxo-escuro);
+        }
+
+        &:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $roxo-escuro;
+            outline-offset: 3px;
+        }
+    }
+}
+
+// Esqueleto de carregamento
+.sk {
+    display: block;
+    border-radius: 4px;
+
+    background: linear-gradient(90deg, rgba(107, 68, 122, 0.06) 25%, rgba(107, 68, 122, 0.15) 50%, rgba(107, 68, 122, 0.06) 75%);
+    background-size: 200% 100%;
+    animation: skeleton 1.6s linear infinite;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    padding: 40px 0;
+    text-align: center;
+    font-size: 1.05rem;
+}
+
+// Animação de entrada ao rolar a página (diretiva appReveal)
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s $ease-out, transform 0.9s $ease-out !important;
+    will-change: opacity, transform;
+
+    &.reveal--in {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// ---------- Animações ----------
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes skeleton {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+// ---------- Transições de layout (View Transitions) ----------
+// Só os elementos com nome participam; o resto da página continua vivo durante a animação.
+
+:root {
+    view-transition-name: none;
+}
+
+::view-transition {
+    pointer-events: none;
+}
+
+app-menu {
+    view-transition-name: site-menu;
+}
+
+app-footer {
+    display: block;
+    view-transition-name: site-footer;
+}
+
+::view-transition-group(*) {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+// Respeita quem prefere menos movimento
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
