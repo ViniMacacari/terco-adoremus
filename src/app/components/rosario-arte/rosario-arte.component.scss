@@ -1,0 +1,44 @@
+@use '../../styles/theme' as *;
+
+:host {
+    display: block;
+}
+
+.rosario {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+
+    filter: drop-shadow(0 0 26px rgba(255, 255, 255, 0.25));
+}
+
+.rosario__fio {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.4);
+    stroke-width: 1;
+}
+
+.rosario__medalha,
+.rosario__cruz {
+    fill: #fff;
+}
+
+// As contas acendem uma depois da outra e a volta recomeça
+.rosario__conta {
+    fill: rgba(255, 255, 255, 0.45);
+    animation: conta-reza 6.6s ease-in-out infinite;
+}
+
+@keyframes conta-reza {
+
+    0%,
+    14%,
+    100% {
+        fill: rgba(255, 255, 255, 0.45);
+    }
+
+    5% {
+        fill: #fff;
+    }
+}
