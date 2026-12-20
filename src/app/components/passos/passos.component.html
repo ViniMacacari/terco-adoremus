@@ -1,0 +1,12 @@
+<nav class="passos" aria-label="Partes da oração">
+    <ol class="passos__lista">
+        @for (passo of passos; track passo.id) {
+        <li>
+            <a class="passos__link" [class.passos__link--ativo]="passo.id === ativo" [href]="'#' + passo.id"
+                (click)="irPara(passo, $event)" [attr.aria-current]="passo.id === ativo ? 'step' : null">
+                {{ passo.rotulo }}
+            </a>
+        </li>
+        }
+    </ol>
+</nav>
