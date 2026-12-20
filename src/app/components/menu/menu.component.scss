@@ -1,46 +1,271 @@
-.navbar {
-    padding: 5px 20px !important;
-    background-color: rgb(246, 246, 246);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.016), 0 2px 4px rgba(0, 0, 0, 0.13);
+@use '../../styles/theme' as *;
+
+.menu {
+    position: relative;
     z-index: 999;
-}
 
-h1 {
-    padding: 0 !important;
-    margin: 0 !important;
+    background: rgba(246, 246, 246, 0.86);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border-bottom: 1px solid rgba(107, 68, 122, 0.12);
 
-    font-size: 25px;
-}
+    transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 
-.navbar-brand {
-    color: #6b447a;
-    font-weight: bold;
-}
+    // Fio dourado na base
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 1px;
 
-.nav-link {
-    color: #6b447a;
-    transition: 0.3s;
+        background: linear-gradient(90deg, transparent, $roxo 50%, transparent);
+        opacity: 0;
+        transform: scaleX(0.3);
+        transition: opacity 0.5s ease, transform 0.8s $ease-out;
+    }
 
-    cursor: pointer;
+    &--rolado,
+    &--aberto {
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 12px 34px rgba(58, 30, 70, 0.15);
 
-    &:hover {
-        color: #54196c;
+        &::after {
+            opacity: 0.8;
+            transform: scaleX(1);
+        }
     }
 }
 
-.navbar-toggler {
+.menu__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 60px;
+    padding: 0 60px;
+
+    @media (max-width: 600px) {
+        padding: 0 20px;
+    }
+}
+
+a,
+button {
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.menu__marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    font-family: 'Caudex Bold', serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+
+    color: $texto-forte;
+    transition: color 0.35s ease;
+
+    span {
+        font: inherit;
+        color: inherit;
+    }
+
+    svg {
+        width: 15px;
+        height: 15px;
+        fill: $roxo;
+        transition: transform 0.8s $ease-out, fill 0.35s ease;
+    }
+
+    &:hover {
+        color: $roxo-escuro;
+
+        svg {
+            fill: $roxo-escuro;
+            transform: rotate(90deg);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $roxo-escuro;
+        outline-offset: 6px;
+    }
+}
+
+.menu__links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu__link {
+    position: relative;
+    display: inline-block;
+    padding: 8px 0;
+
+    font-family: 'Caudex Regular', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+
+    color: $texto;
+    transition: color 0.3s ease;
+
+    // Sublinhado que cresce do centro
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 2px;
+        width: 100%;
+        height: 1px;
+
+        background: $roxo;
+        transform: scaleX(0);
+        transition: transform 0.45s $ease-out;
+    }
+
+    &:hover,
+    &--ativo {
+        color: $roxo-escuro;
+
+        &::after {
+            transform: scaleX(1);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $roxo-escuro;
+        outline-offset: 6px;
+    }
+}
+
+.menu__botao {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 10px;
+
+    background: transparent;
     border: none;
+
+    span {
+        display: block;
+        width: 100%;
+        height: 1px;
+
+        background: $roxo-escuro;
+        transform-origin: center;
+        transition: transform 0.45s $ease-out, opacity 0.25s ease;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $roxo-escuro;
+        outline-offset: 2px;
+    }
 }
 
-.navbar-toggler-icon {
-    background-image: url('data:image/svg+xml;charset=utf8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"%3E%3Cpath stroke="rgba(107, 68, 122, 1)" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10" d="M4 7h22M4 15h22M4 23h22"/%3E%3C/svg%3E');
+.menu--aberto .menu__botao span {
+    &:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    &:nth-child(2) {
+        opacity: 0;
+    }
+
+    &:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
 }
 
-.navbar-toggler:focus {
-    outline: none;
-    box-shadow: none;
+@media (max-width: 860px) {
+    .menu__botao {
+        display: flex;
+    }
+
+    .menu__links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        width: 100%;
+        padding: 8px 20px 20px;
+
+        background: rgba(255, 255, 255, 0.97);
+        border-bottom: 1px solid rgba(107, 68, 122, 0.3);
+        box-shadow: 0 24px 40px rgba(58, 30, 70, 0.18);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.35s ease, transform 0.45s $ease-out, visibility 0s linear 0.45s;
+
+        li {
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.4s ease, transform 0.5s $ease-out;
+
+            &:not(:last-child) {
+                border-bottom: 1px solid rgba(107, 68, 122, 0.1);
+            }
+        }
+    }
+
+    .menu__link {
+        display: block;
+        padding: 18px 4px;
+        font-size: 0.86rem;
+        text-align: center;
+
+        &::after {
+            display: none;
+        }
+    }
+
+    .menu--aberto .menu__links {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition-delay: 0s;
+
+        li {
+            opacity: 1;
+            transform: none;
+
+            @for $i from 1 through 6 {
+                &:nth-child(#{$i}) {
+                    transition-delay: #{0.05 + $i * 0.06}s;
+                }
+            }
+        }
+    }
 }
 
-.navbar-collapse.show {
-    display: block !important;
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
 }
