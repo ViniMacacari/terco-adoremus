@@ -1,22 +1,27 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <a class="navbar-brand" (click)="navegar('/')">Santo Terço</a>
-    <a class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
-        aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" (click)="alternar()">
-        <span class="navbar-toggler-icon"></span>
-    </a>
-    <div class="collapse navbar-collapse" id="navbarResponsive">
-        <ul class="navbar-nav ms-auto" (click)="fechar()">
-            <li class="nav-item">
-                <a class="nav-link" (click)="navegar('/')">Início</a>
+<nav class="menu" [class.menu--rolado]="rolado" [class.menu--aberto]="aberto" aria-label="Menu principal">
+    <div class="menu__barra">
+        <a class="menu__marca" routerLink="/" (click)="fechar()" aria-label="Santo Terço - página inicial">
+            <svg viewBox="0 0 24 22" focusable="false" aria-hidden="true">
+                <path d="M10 1h4l-1 9 9-1v4l-9-1 1 9h-4l1-9-9 1v-4l9 1z" />
+            </svg>
+            <span>Santo Terço</span>
+        </a>
+
+        <button type="button" class="menu__botao" (click)="alternar()" [attr.aria-expanded]="aberto"
+            aria-controls="menu-links" [attr.aria-label]="aberto ? 'Fechar menu' : 'Abrir menu'">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul id="menu-links" class="menu__links">
+            @for (link of links; track link.rota) {
+            <li>
+                <a class="menu__link" [routerLink]="link.rota" routerLinkActive="menu__link--ativo"
+                    [routerLinkActiveOptions]="{ exact: link.exato }" (click)="fechar()">{{ link.texto }}</a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link" (click)="navegar('/rosario')">Rosário</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" (click)="navegar('/sobre')">Sobre</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="https://adoremus.com.br" target="_blank">Adoremus</a>
+            }
+            <li>
+                <a class="menu__link" href="https://adoremus.com.br" target="_blank" rel="noopener"
+                    (click)="fechar()">Adoremus</a>
             </li>
         </ul>
     </div>
