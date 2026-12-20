@@ -1,0 +1,61 @@
+@use '../../styles/theme' as *;
+
+:host {
+    position: sticky;
+    top: 60px;
+    z-index: 5;
+
+    display: block;
+    margin-bottom: 28px;
+}
+
+.passos {
+    border: 1px solid $fio;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 14px 34px rgba(58, 30, 70, 0.14);
+}
+
+.passos__lista {
+    display: flex;
+    justify-content: safe center;
+    gap: 2px;
+
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.passos__link {
+    display: block;
+    padding: 13px 14px 11px;
+
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: $texto;
+
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+        color: $roxo-escuro;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $roxo-escuro;
+        outline-offset: -2px;
+    }
+
+    &--ativo {
+        color: $roxo-escuro;
+        border-bottom-color: $roxo;
+    }
+}
