@@ -1,0 +1,23 @@
+<div class="contas" [class.contas--completo]="completo">
+    <div class="contas__fio" role="group" [attr.aria-label]="'Contas: ' + rezadas + ' de ' + total">
+        @for (conta of contas; track conta) {
+        <button type="button" class="conta" [class.conta--rezada]="conta <= rezadas"
+            [class.conta--proxima]="conta === rezadas + 1" (click)="marcarAte(conta)"
+            [attr.aria-label]="oracao + ' ' + conta + ' de ' + total" [attr.aria-pressed]="conta <= rezadas"></button>
+        }
+    </div>
+
+    <div class="contas__acoes">
+        <button type="button" class="contas__botao" (click)="avancar()" [disabled]="completo">
+            @if (completo) {
+            <span class="contas__check" aria-hidden="true"></span> Concluído
+            } @else {
+            Rezei · {{ rezadas }} de {{ total }}
+            }
+        </button>
+
+        @if (rezadas > 0) {
+        <button type="button" class="contas__reiniciar" (click)="reiniciar()">Recomeçar</button>
+        }
+    </div>
+</div>
