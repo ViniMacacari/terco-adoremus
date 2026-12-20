@@ -1,0 +1,17 @@
+<svg class="rosario" viewBox="0 0 300 420" aria-hidden="true" focusable="false">
+    <!-- Fio -->
+    <ellipse class="rosario__fio" cx="150" cy="140" rx="112" ry="118" />
+    <line class="rosario__fio" x1="150" y1="262" x2="150" y2="372" />
+
+    <!-- Medalha -->
+    <ellipse class="rosario__medalha" cx="150" cy="268" rx="9" ry="12" />
+
+    <!-- Cruz -->
+    <path class="rosario__cruz" d="M146 368h8v12h10v8h-10v26h-8v-26h-10v-8h10z" />
+
+    <!-- Contas -->
+    @for (conta of contas; track $index) {
+    <circle class="rosario__conta" [attr.cx]="conta.x" [attr.cy]="conta.y" [attr.r]="conta.raio"
+        [style.animation-delay.s]="conta.atraso" />
+    }
+</svg>
