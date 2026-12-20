@@ -1,34 +1,85 @@
-<div class="content">
-    <h1>Terço da Misericórdia</h1>
-    <hr>
+<div class="page page--narrow">
+    <header class="head">
+        <div class="ornament" aria-hidden="true">
+            <svg viewBox="0 0 24 22" focusable="false">
+                <path d="M10 1h4l-1 9 9-1v4l-9-1 1 9h-4l1-9-9 1v-4l9 1z" />
+            </svg>
+        </div>
+        <p class="eyebrow">Iesu, in Te confido</p>
+        <h1 class="head__title">Terço da Misericórdia</h1>
+        <p class="head__lead">A devoção à Divina Misericórdia, rezada nas contas do terço.</p>
+    </header>
 
-    <h2>Início</h2>
-    <div class="content-terco p-2">
-        <h5>Orações de Oferecimento e Introdução</h5>
-        <p>Iniciemos este terço: Em nome do Pai, e do Filho e do Espírito Santo.</p>
-        <p>Coloque no início deste terço as intenções...</p>
-
-        <p class="quebra-linha">Rezemos o Credo: <br> {{ credo }}</p>
-        <p class="quebra-linha">Após o Credo reza-se o Pai Nosso: <br> {{ paiNosso }}</p>
-        <p class="quebra-linha">Rezemos uma Ave-Maria: <br> {{ aveMaria }}</p>
+    @if (carregando) {
+    <div class="esqueleto" aria-busy="true" aria-label="Carregando o terço">
+        <span class="sk"></span><span class="sk"></span><span class="sk"></span>
     </div>
-
-    <h2>Mistérios</h2>
-    <div class="content-terco p-2">
-        <div *ngFor="let i of [].constructor(5); let idx = index" class="d-flex flex-column mb-3">
-            <h5>{{ idx + 1 }}º Mistério</h5>
-            <p>(1x) {{ eternoPai }}</p>
-            <p>(10x) {{ jaculatoria }}</p>
-            <p>(1x) {{ gloria }}</p>
+    } @else if (falhou) {
+    <div class="message" role="alert">
+        <p>Não foi possível carregar o terço. Tente novamente em instantes.</p>
+        <a class="link-destaque" routerLink="/">Voltar ao início</a>
+    </div>
+    } @else {
+    <div class="controles">
+        <div class="segmented" role="group" aria-label="Tamanho do texto">
+            <button type="button" (click)="mudarFonte(-1)" [disabled]="passoFonte === 0"
+                aria-label="Diminuir o texto">A−</button>
+            <button type="button" (click)="mudarFonte(1)" [disabled]="passoFonte === tamanhos.length - 1"
+                aria-label="Aumentar o texto">A+</button>
         </div>
     </div>
 
-    <h2>Finalização</h2>
-    <div class="content-terco p-2">
-        <div class="d-flex flex-column mb-3">
-            <p>{{ oracaoTrinitaria }} (3x)</p>
-            <p>{{ oracaoConfianca }}</p>
-            <p>Finalize este terço em nome do Pai, do Filho e do Espírito Santo.</p>
-        </div>
+    <app-passos [passos]="passos"></app-passos>
+
+    <div [style.--tamanho-texto]="tamanhoTexto">
+        <!-- Início -->
+        <section id="inicio" class="parte">
+            <span class="parte__numero">Início</span>
+            <h2 class="parte__titulo">Oferecimento e introdução</h2>
+
+            <p class="rubrica">Iniciemos este terço: {{ sinalDaCruz }}</p>
+            <p class="rubrica">Coloque no início deste terço as suas intenções.</p>
+
+            <app-oracao titulo="Credo" [texto]="oracao('Creio')"></app-oracao>
+            <app-oracao titulo="Pai-Nosso" [texto]="oracao('Pai-Nosso')" [vezes]="1"></app-oracao>
+            <app-oracao titulo="Ave-Maria" [texto]="oracao('Ave-Maria')" [vezes]="1"></app-oracao>
+        </section>
+
+        <!-- As cinco dezenas -->
+        @for (numero of dezenas; track numero) {
+        <section [id]="'misterio-' + numero" class="parte">
+            <span class="parte__numero">{{ ordinal(numero) }}</span>
+            <app-oracao titulo="Eterno Pai" [texto]="oracao('Eterno Pai')" [vezes]="1"></app-oracao>
+            <app-oracao titulo="Pela Sua dolorosa Paixão" [texto]="oracao('Jaculatória da Misericórdia')" [vezes]="10"></app-oracao>
+            <app-contas [total]="10" oracao="Jaculatória"></app-contas>
+            <app-oracao titulo="Glória" [texto]="oracao('Glória')" [vezes]="1" [recolhida]="true"></app-oracao>
+        </section>
+        }
+
+        <!-- Finalização -->
+        <section id="fim" class="parte">
+            <span class="parte__numero">Finalização</span>
+            <h2 class="parte__titulo">Encerramento</h2>
+
+            <app-oracao titulo="Deus Santo" [texto]="oracao('Oração Trinitária')" [vezes]="3">
+                <app-contas [total]="3" oracao="Deus Santo"></app-contas>
+            </app-oracao>
+            <app-oracao titulo="Oração de confiança" [texto]="oracao('Oração de Confiança à Divina Misericórdia')"></app-oracao>
+
+            <p class="rubrica">Finalize este terço: {{ sinalDaCruz }}</p>
+        </section>
     </div>
+
+    <footer class="fecho">
+        <div class="ornament" aria-hidden="true">
+            <svg viewBox="0 0 24 22" focusable="false">
+                <path d="M10 1h4l-1 9 9-1v4l-9-1 1 9h-4l1-9-9 1v-4l9 1z" />
+            </svg>
+        </div>
+        <p class="fecho__texto">Jesus, eu confio em Vós.</p>
+        <div class="fecho__acoes">
+            <a class="btn-primario" routerLink="/">Voltar ao início</a>
+        </div>
+    </footer>
+    }
 </div>
