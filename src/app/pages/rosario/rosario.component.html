@@ -1,44 +1,103 @@
-<div class="content">
-    <h1>Rosário</h1>
-    <p>Rezaremos os 4 mistérios do Terço Mariano</p>
-    <hr>
+<div class="page page--narrow">
+    <header class="head">
+        <div class="ornament" aria-hidden="true">
+            <svg viewBox="0 0 24 22" focusable="false">
+                <path d="M10 1h4l-1 9 9-1v4l-9-1 1 9h-4l1-9-9 1v-4l9 1z" />
+            </svg>
+        </div>
+        <p class="eyebrow">Psalterium Beatae Mariae Virginis</p>
+        <h1 class="head__title">Rosário</h1>
+        <p class="head__lead">Rezaremos os quatro mistérios do Terço Mariano.</p>
+    </header>
 
-    <h2>Início</h2>
-    <div class="content-terco p-2">
-        <h5>Orações de Oferecimento e Introdução</h5>
-        <p>Iniciemos este terço: Em nome do Pai, e do Filho e do Espírito Santo.</p>
-
-        <p>"Divino Jesus, eu vos ofereço este rosário que vou rezar, contemplando os mistérios da vossa Redenção.
-            Concedei-me, pela intercessão de Maria, vossa Mãe Santíssima, a quem me dirijo, as graças necessárias para
-            bem rezá-lo para ganhar as indulgências desta santa devoção."</p>
-
-        <p class="quebra-linha">Rezemos o Credo: <br> {{ credo }}</p>
-        <p class="quebra-linha">Após o Credo reza-se o Pai Nosso: <br> {{ paiNosso }}.</p>
-        <p class="quebra-linha">Rezemos (3x) Ave-Maria: <br> {{ aveMaria }}.</p>
+    @if (carregando) {
+    <div class="esqueleto" aria-busy="true" aria-label="Carregando o rosário">
+        <span class="sk"></span><span class="sk"></span><span class="sk"></span>
     </div>
+    } @else if (falhou) {
+    <div class="message" role="alert">
+        <p>Não foi possível carregar o rosário. Tente novamente em instantes.</p>
+        <a class="link-destaque" routerLink="/">Voltar ao início</a>
+    </div>
+    } @else {
+    <div class="controles">
+        <div class="segmented" role="group" aria-label="Idioma das orações">
+            <button type="button" [class.active]="idioma === 'pt'" [attr.aria-pressed]="idioma === 'pt'"
+                (click)="definirIdioma('pt')">Português</button>
+            <button type="button" [class.active]="idioma === 'lat'" [attr.aria-pressed]="idioma === 'lat'"
+                (click)="definirIdioma('lat')">Latim</button>
+        </div>
 
-    <h2>Mistérios</h2>
-    <div class="content-terco p-2">
-        <div *ngFor="let grupo of agruparPorTerco(dadosTerco)">
-            <h4 class="my-2 text-center">{{ grupo.terco }}</h4>
-            <div *ngFor="let item of grupo.misterios" class="d-flex flex-column mb-3 gap-2">
-                <h5>No {{item.ordem_misterio}}º mistério contemplamos '{{ item.misterio }}'</h5>
-                <h6>{{ item.passagem }}</h6>
-                <p>{{ item.texto }}</p>
-                <p>Pai-Nosso... (1x)</p>
-                <p>Ave-Maria... (10x)</p>
-                <p class="quebra-linha">{{ gloria }}</p>
-            </div>
+        <div class="segmented" role="group" aria-label="Tamanho do texto">
+            <button type="button" (click)="mudarFonte(-1)" [disabled]="passoFonte === 0"
+                aria-label="Diminuir o texto">A−</button>
+            <button type="button" (click)="mudarFonte(1)" [disabled]="passoFonte === tamanhos.length - 1"
+                aria-label="Aumentar o texto">A+</button>
         </div>
     </div>
 
-    <h2>Finalização</h2>
-    <div class="content-terco p-2">
-        <div class="d-flex flex-column mb-3">
-            <p class="quebra-linha">{{ encerramentoTerco }}</p>
-            <p class="quebra-linha">{{ salveRainha }}</p>
+    <app-passos [passos]="passos"></app-passos>
 
-            <p>Finalize este terço em nome do Pai, do Filho e do Espírito Santo.</p>
+    <div [style.--tamanho-texto]="tamanhoTexto">
+        <!-- Início -->
+        <section id="inicio" class="parte">
+            <span class="parte__numero">Início</span>
+            <h2 class="parte__titulo">Oferecimento e introdução</h2>
+
+            <p class="rubrica">Iniciemos este rosário: {{ t(sinalDaCruz) }}</p>
+
+            <app-oracao titulo="Oração inicial" [texto]="t(oferecimento)"></app-oracao>
+            <app-oracao titulo="Credo" [texto]="oracao('Creio')"></app-oracao>
+            <app-oracao titulo="Pai-Nosso" [texto]="oracao('Pai-Nosso')" [vezes]="1"></app-oracao>
+            <app-oracao titulo="Ave-Maria" [texto]="oracao('Ave-Maria')" [vezes]="3">
+                <app-contas [total]="3"></app-contas>
+            </app-oracao>
+        </section>
+
+        <!-- Os quatro grupos de mistérios -->
+        @for (grupo of grupos; track grupo.id) {
+        <div [id]="'grupo-' + grupo.id" class="grupo">
+            <h2 class="grupo__titulo">{{ grupo.terco }}</h2>
+            <p class="grupo__dias">{{ grupo.dias }}</p>
         </div>
+
+        @for (misterio of grupo.misterios; track misterio.ordem_misterio) {
+        <section class="parte">
+            <span class="parte__numero">{{ ordinal(misterio.ordem_misterio) }}</span>
+            <h3 class="parte__titulo">{{ misterio.misterio }}</h3>
+            <p class="parte__passagem">{{ misterio.passagem }}</p>
+            <p class="parte__meditacao">{{ misterio.texto }}</p>
+
+            <app-oracao titulo="Pai-Nosso" [texto]="oracao('Pai-Nosso')" [vezes]="1" [recolhida]="true"></app-oracao>
+            <app-oracao titulo="Ave-Maria" [texto]="oracao('Ave-Maria')" [vezes]="10" [recolhida]="true"></app-oracao>
+            <app-contas [total]="10"></app-contas>
+            <app-oracao titulo="Glória" [texto]="oracao('Glória')"></app-oracao>
+        </section>
+        }
+        }
+
+        <!-- Finalização -->
+        <section id="fim" class="parte">
+            <span class="parte__numero">Finalização</span>
+            <h2 class="parte__titulo">Agradecimento</h2>
+
+            <app-oracao titulo="Encerramento" [texto]="oracao('Encerramento do Terço')"></app-oracao>
+            <app-oracao titulo="Salve Rainha" [texto]="oracao('Salve Rainha')"></app-oracao>
+
+            <p class="rubrica">Finalize este rosário: {{ t(sinalDaCruz) }}</p>
+        </section>
     </div>
+
+    <footer class="fecho">
+        <div class="ornament" aria-hidden="true">
+            <svg viewBox="0 0 24 22" focusable="false">
+                <path d="M10 1h4l-1 9 9-1v4l-9-1 1 9h-4l1-9-9 1v-4l9 1z" />
+            </svg>
+        </div>
+        <p class="fecho__texto">Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo.</p>
+        <div class="fecho__acoes">
+            <a class="btn-primario" routerLink="/">Voltar ao início</a>
+        </div>
+    </footer>
+    }
 </div>
