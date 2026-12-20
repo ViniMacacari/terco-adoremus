@@ -1,0 +1,119 @@
+@use '../../styles/theme' as *;
+
+:host {
+    display: block;
+}
+
+.oracao {
+    border-top: 1px solid rgba(107, 68, 122, 0.12);
+}
+
+.oracao__topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 14px 0;
+    text-align: left;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    &:focus-visible {
+        box-shadow: inset 0 0 0 2px $roxo-escuro;
+    }
+
+    &:hover .oracao__titulo {
+        color: $roxo-escuro;
+    }
+}
+
+.oracao__titulo {
+    font-family: 'Caudex Bold', serif;
+    font-size: 1.08rem;
+    color: $roxo;
+    transition: color 0.3s ease;
+}
+
+.oracao__vezes {
+    padding: 2px 9px;
+
+    font-family: 'Caudex Bold', serif;
+    font-size: 0.82rem;
+    color: #fff;
+
+    background: linear-gradient(135deg, #6b447a, $roxo-escuro);
+    border-radius: 20px;
+}
+
+.oracao__opcional {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: $texto-suave;
+}
+
+// Seta que gira ao abrir
+.oracao__seta {
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    margin-right: 4px;
+
+    border-right: 1px solid $roxo;
+    border-bottom: 1px solid $roxo;
+    transform: rotate(45deg) translate(-2px, -2px);
+    transition: transform 0.45s $ease-out;
+
+    .oracao--aberta & {
+        transform: rotate(-135deg) translate(-2px, -2px);
+    }
+}
+
+// Abre e fecha animando a altura (linha de grade de 0fr a 1fr)
+.oracao__painel {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    opacity: 0;
+    transition: grid-template-rows 0.45s $ease-out, opacity 0.3s ease;
+
+    .oracao--aberta & {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+}
+
+.oracao__texto {
+    min-height: 0;
+    overflow: hidden;
+
+    // Espaço depois do texto, dentro da área que se recolhe
+    &::after {
+        content: '';
+        display: block;
+        height: 16px;
+    }
+}
+
+.verso {
+    padding-left: 1.3em;
+    text-indent: -1.3em;
+
+    font-size: var(--tamanho-texto, 1.1rem);
+    line-height: 1.8;
+    color: $texto-forte;
+
+    transition: font-size 0.3s ease;
+
+    // Linha em branco entre estrofes
+    &--vazio {
+        height: 0.8em;
+    }
+}
+
+.oracao--opcional .verso {
+    color: $texto;
+}
